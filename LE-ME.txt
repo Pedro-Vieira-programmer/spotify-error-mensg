@@ -1,0 +1,17 @@
+SPOTIFY ERROR — PWA DEMO
+
+Conteúdo:
+- index.html: página HTML original adaptada para instalação.
+- manifest.json: nome, ícone e modo de apresentação da PWA.
+- sw.js: service worker para cache offline.
+- icons/: ícones 192x192 e 512x512.
+
+INSTALAÇÃO:
+1. Publica a pasta num alojamento HTTPS (por exemplo, GitHub Pages).
+2. Abre o endereço HTTPS no Chrome do Android.
+3. Menu ⋮ > Instalar aplicação (ou Adicionar ao ecrã principal).
+
+NOTAS:
+- Abrir index.html diretamente como ficheiro não instala uma PWA.
+- O service worker e a instalação exigem HTTPS (localhost é a exceção para testes).
+- Esta é uma demonstração não oficial e não está ligada ao Spotify.

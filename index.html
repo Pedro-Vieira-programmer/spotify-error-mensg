@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#121212">
+<meta name="description" content="Página de erro simulada.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Spotify</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#121212;color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{height:72px;padding:0 24px;display:flex;align-items:center;border-bottom:1px solid #282828}
+.logo{display:flex;align-items:center;gap:9px}
+.logo svg{width:34px;height:34px;fill:#1ed760}
+.logo span{font-size:23px;font-weight:700;letter-spacing:-1px}
+main{flex:1;display:flex;justify-content:center;align-items:center;padding:30px 24px}
+.error-container{width:100%;max-width:420px;text-align:center}
+.error-icon{width:66px;height:66px;border-radius:50%;background:#242424;display:flex;justify-content:center;align-items:center;margin:0 auto 28px}
+.error-icon svg{width:32px;height:32px;stroke:#b3b3b3;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:30px;font-weight:700;letter-spacing:-1px;margin-bottom:14px}
+.description{color:#b3b3b3;font-size:15px;line-height:1.6;margin-bottom:25px}
+.error-code{color:#727272;font-size:12px;margin-bottom:32px}
+button{background:#1ed760;color:#000;border:0;border-radius:30px;padding:14px 32px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s}
+button:hover{background:#3be477;transform:scale(1.03)}
+footer{padding:20px;text-align:center;color:#727272;font-size:11px}
+@media(max-width:480px){header{height:64px;padding:0 20px}.logo svg{width:31px;height:31px}.logo span{font-size:21px}h1{font-size:28px}.description{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.49 17.31c-.22.36-.69.48-1.05.26-2.88-1.76-6.5-2.15-10.77-1.18-.41.09-.82-.16-.91-.57-.09-.41.16-.82.57-.91 4.67-1.07 8.67-.61 11.9 1.37.36.22.48.69.26 1.03zm1.47-3.27c-.28.45-.87.59-1.32.31-3.3-2.03-8.33-2.62-12.23-1.43-.5.15-1.03-.13-1.18-.63-.15-.5.13-1.03.63-1.18 4.46-1.35 10.01-.7 13.79 1.62.45.28.59.87.31 1.31zm.13-3.4C15.13 8.26 8.56 8.04 4.77 9.19c-.61.19-1.26-.16-1.45-.77-.19-.61.16-1.26.77-1.45 4.35-1.32 11.59-1.07 16.17 1.65.55.33.72 1.05.39 1.59-.33.55-1.05.72-1.59.39z"/>
+    </svg>
+    <span>Spotify</span>
+  </div>
+</header>
+<main>
+  <div class="error-container">
+    <div class="error-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5h.01"/></svg>
+    </div>
+    <h1>Ocorreu um erro</h1>
+    <p class="description">Algo correu mal ao carregar esta página. Tenta novamente mais tarde.</p>
+    <p class="error-code">Código de erro: SP-404</p>
+    <button onclick="location.reload()">Tentar novamente</button>
+  </div>
+</main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
